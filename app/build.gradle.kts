@@ -157,8 +157,8 @@ android {
             dimension = "device_type"
             applicationId = "eu.macromatrix.pulse"
             // PulseMatrix has its own version, separate from Gadgetbridge's
-            versionName = "1.0.0"
-            versionCode = 1
+            versionName = "1.0.1"
+            versionCode = 2
             buildConfigField("boolean", "INTERNET_ACCESS", "true")
             buildConfigField("boolean", "PULSE", "true")
             // empty in a release; your own debug build can fill it in (see androidComponents below)
