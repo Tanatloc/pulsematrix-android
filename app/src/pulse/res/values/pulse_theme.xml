@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PulseMatrix look for the Gadgetbridge screens (watch list, settings, pairing): the same near-black
+     surfaces, greys and single red accent as the PulseMatrix dashboard (app/static/theme.css). -->
+<resources>
+    <color name="window_background_dark">#050506</color>
+    <color name="surface_container_lowest_dark">#050506</color>
+    <color name="surface_container_low_dark">#0C0D10</color>
+    <color name="surface_container_dark">#101114</color>
+    <color name="surface_container_high_dark">#15161A</color>
+    <color name="surface_container_highest_dark">#1D1E23</color>
+    <color name="primarytext_dark">#F5F5F7</color>
+    <color name="on_surface_variant_dark">#C9CAD1</color>
+    <color name="tertiarytext_dark">#4A4C54</color>
+    <color name="outline_dark">#84868F</color>
+    <color name="outline_variant_dark">#1F2026</color>
+    <color name="primary_dark">#FF3B4F</color>
+    <color name="primarydark_dark">#FF3B4F</color>
+    <color name="subtab_pill_dark">#2A0D12</color>
+    <color name="subtab_pill_on_dark">#FF6B79</color>
+    <color name="stat_tile_bg_amoled">#0C0D10</color>
+    <color name="stat_tile_border_amoled">#1F2026</color>
+
+    <!-- the default accent preset ("red") becomes the PulseMatrix accent; the device icons stay grey -->
+    <style name="ThemeOverlay.App.Accent.Red.Dark" parent="">
+        <item name="tab_pill">#FF3B4F</item>
+        <item name="tab_pill_on">#FFFFFF</item>
+        <item name="subtab_pill">#2A0D12</item>
+        <item name="subtab_pill_on">#FF6B79</item>
+        <item name="deviceIconPrimary">#1D1E23</item>
+        <item name="deviceIconOnPrimary">#F5F5F7</item>
+        <item name="deviceIconLight">#1D1E23</item>
+        <item name="deviceIconDark">#1D1E23</item>
+        <item name="checkmarkColor">#FF3B4F</item>
+    </style>
+    <style name="ThemeOverlay.App.Accent.Red.Light" parent="">
+        <item name="tab_pill">#E5243A</item>
+        <item name="tab_pill_on">#FFFFFF</item>
+        <item name="subtab_pill">#FFE3E6</item>
+        <item name="subtab_pill_on">#B3172A</item>
+    </style>
+</resources>

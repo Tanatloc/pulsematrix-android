@@ -216,6 +216,10 @@ open class GBApplication : Application() {
         }
 
         migratePrefsIfNeeded()
+        if (BuildConfig.PULSE && !defaultSharedPreferences.contains("pref_key_theme")) {
+            // PulseMatrix is dark by default, like its dashboard (still changeable in Settings)
+            defaultSharedPreferences.edit().putString("pref_key_theme", "dark").apply()
+        }
         themeRepository.updateApplicationNightMode()
         themeRepository.register()
 

@@ -410,6 +410,20 @@ public class ControlCenterv2 extends AppCompatActivity
                 drawer.openDrawer(GravityCompat.START, animate);
             }
         });
+        if (BuildConfig.PULSE) {
+            // Pulse: this screen is only the watch list; the arrow leads back to PulseMatrix and the
+            // drawer's items move to the menu at the top right
+            drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
+            toolbar.setNavigationIcon(R.drawable.ic_arrow_back);
+            toolbar.setNavigationContentDescription("Back to PulseMatrix");
+            toolbar.setNavigationOnClickListener(v -> backToPulse());
+            getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    backToPulse();
+                }
+            });
+        }
         // Every theme defines its own toolbar_bg
         // Not TypedValue.data: the Dynamic surface colors are color state list resources (lStar),
         // for which data is not a color. MaterialColors resolves those too.
@@ -615,6 +629,35 @@ public class ControlCenterv2 extends AppCompatActivity
         LocalBroadcastManager.getInstance(this).unregisterReceiver(mReceiver);
         GBApplication.getPrefs().getPreferences().unregisterOnSharedPreferenceChangeListener(prefListener);
         super.onDestroy();
+    }
+
+    /** Pulse: back to the PulseMatrix screen (the app's home), whether or not it is still open below. */
+    private void backToPulse() {
+        final Intent intent = new Intent().setClassName(this, "nodomain.freeyourgadget.gadgetbridge.pulse.PulseActivity")
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+        finish();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(final Menu menu) {
+        if (BuildConfig.PULSE) {
+            menu.add(Menu.NONE, R.id.device_action_discover, 1, R.string.action_discover);
+            menu.add(Menu.NONE, R.id.action_settings, 2, R.string.action_settings);
+            menu.add(Menu.NONE, R.id.action_data_management, 3, R.string.action_db_management);
+            menu.add(Menu.NONE, R.id.action_debug, 4, R.string.action_debug);
+            return true;
+        }
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
+        if (BuildConfig.PULSE && item.getItemId() != android.R.id.home) {
+            onNavigationItemSelected(item);
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override
