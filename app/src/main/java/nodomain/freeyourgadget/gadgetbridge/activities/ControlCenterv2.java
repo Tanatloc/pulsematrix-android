@@ -75,6 +75,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import nodomain.freeyourgadget.gadgetbridge.BuildConfig;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.activities.dashboard.data.DashboardPreferences;
@@ -251,6 +252,11 @@ public class ControlCenterv2 extends AppCompatActivity
             tabs.add(tab);
         }
 
+        // Pulse: the dashboard and workouts live in Pulse itself, here only the watch list
+        if (BuildConfig.PULSE) {
+            tabs.clear();
+        }
+
         // Fallback: Devices is always available, so the bar is never empty
         if (tabs.isEmpty()) {
             tabs.add(NavTab.DEVICES);
@@ -333,6 +339,14 @@ public class ControlCenterv2 extends AppCompatActivity
         // Initialize drawer
         NavigationView drawerNavigationView = findViewById(R.id.nav_view);
         drawerNavigationView.setNavigationItemSelectedListener(this);
+        if (BuildConfig.PULSE) {
+            // Pulse keeps only what the watch needs: devices, settings, data management and debug
+            final Menu drawerMenu = drawerNavigationView.getMenu();
+            for (final int id : new int[]{R.id.action_quit, R.id.donation_link, R.id.external_changelog}) {
+                final MenuItem item = drawerMenu.findItem(id);
+                if (item != null) item.setVisible(false);
+            }
+        }
 
         View navigationHeaderView = drawerNavigationView.getHeaderView(0).findViewById(R.id.drawer_header);
         final int headerPaddingLeft = navigationHeaderView.getPaddingLeft();

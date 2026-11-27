@@ -83,3 +83,7 @@ __pycache__/
 
 # Kotlin LSP
 kls_database.db
+app/src/pulse/python/app/
+
+# PulseMatrix: my own build (own server certificate, default server); never part of a release
+/app/src/pulseDebug/

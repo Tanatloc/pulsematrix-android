@@ -1,3 +1,4 @@
+import java.util.Properties as PulseProps
 import com.android.build.api.variant.BuildConfigField
 import com.android.build.api.variant.ResValue
 import org.gradle.api.tasks.util.PatternFilterable
@@ -13,6 +14,7 @@ plugins {
     alias(libs.plugins.kaitai)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    id("com.chaquo.python") version "17.2.0"
 }
 
 val generatedGbDaoConf = configurations.create("generatedGbDao") {
@@ -63,6 +65,14 @@ kotlin {
     }
 }
 
+// PulseMatrix: your own settings, from local.properties (not in git)
+val pulseLocal = PulseProps().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+// release key for PulseMatrix: a properties file with storeFile, storePassword, keyAlias, keyPassword
+val pulseKeyFile = pulseLocal.getProperty("pulse.keyProperties")?.let { file(it) }?.takeIf { it.exists() }
+val pulseKey = PulseProps().apply { pulseKeyFile?.inputStream()?.use { load(it) } }
+
 android {
     namespace = "nodomain.freeyourgadget.gadgetbridge"
 
@@ -81,6 +91,11 @@ android {
         versionName = "2026.11.1"
         versionCode = 257
         buildConfigField("boolean", "INTERNET_ACCESS", "false")
+        buildConfigField("boolean", "PULSE", "false")
+        ndk {
+            // Pulse's local mode runs Python, which ships per CPU type
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     compileOptions {
@@ -115,6 +130,12 @@ android {
     val nightlyKeyPassword = providers.systemProperty("nightly_key_password")
 
     signingConfigs {
+        if (pulseKeyFile != null) create("pulse") {
+            storeFile = file(pulseKey.getProperty("storeFile"))
+            storePassword = pulseKey.getProperty("storePassword")
+            keyAlias = pulseKey.getProperty("keyAlias")
+            keyPassword = pulseKey.getProperty("keyPassword")
+        }
         create("nightly") {
             if (nightlyStoreFile.isPresent) {
                 storeFile = file(nightlyStoreFile.get())
@@ -130,6 +151,19 @@ android {
         create("mainline") {
             isDefault = true
             dimension = "device_type"
+        }
+
+        create("pulse") {
+            dimension = "device_type"
+            applicationId = "eu.macromatrix.pulse"
+            // PulseMatrix has its own version, separate from Gadgetbridge's
+            versionName = "1.0.0"
+            versionCode = 1
+            buildConfigField("boolean", "INTERNET_ACCESS", "true")
+            buildConfigField("boolean", "PULSE", "true")
+            // empty in a release; your own debug build can fill it in (see androidComponents below)
+            buildConfigField("String", "PULSE_DEFAULT_SERVER", "\"\"")
+            if (pulseKeyFile != null) signingConfig = signingConfigs.getByName("pulse")
         }
 
         create("banglejs") {
@@ -182,6 +216,13 @@ val flavorVersionNameSuffixes: Provider<Map<String, String>> = providers.provide
 }
 
 androidComponents {
+    // your own server as the default address: only in your own debug build, never in a release
+    // (pulse.defaultServer in local.properties, which is not in git)
+    onVariants(selector().withFlavor("device_type" to "pulse").withBuildType("debug")) { variant ->
+        pulseLocal.getProperty("pulse.defaultServer")?.let { server ->
+            variant.buildConfigFields?.put("PULSE_DEFAULT_SERVER", BuildConfigField("String", "\"$server\"", null))
+        }
+    }
     onVariants(selector().all()) { variant ->
         variant.resValues.put(
             variant.makeResValueKey("string", "applicationId"),
@@ -327,3 +368,34 @@ kaitai {
     javaPackage = "nodomain.freeyourgadget.gadgetbridge.kaitai"
     readWrite = true
 }
+
+
+// ---- Pulse: the Pulse server itself, for "Keep everything on this phone"
+chaquopy {
+    defaultConfig {
+        version = "3.12"
+        buildPython(System.getenv("PULSE_BUILD_PYTHON") ?: pulseLocal.getProperty("pulse.buildPython") ?: "python3.12")
+        // the pure-Python versions: pydantic 2 needs a compiled part that does not exist for Android
+        pip {
+            install("fastapi==0.99.1")
+            install("pydantic==1.10.27")
+            install("starlette==0.27.0")
+            install("uvicorn==0.54.0")
+            install("python-multipart==0.0.34")
+            install("fitdecode==0.11.0")
+            install("tzdata")
+        }
+        extractPackages("app")
+    }
+}
+
+// copy the PulseMatrix server code into the app before every build:
+// by default from a "pulsematrix" checkout next to this one, or pulse.serverDir in local.properties
+val syncPulseServer by tasks.registering(Sync::class) {
+    from(rootProject.file(pulseLocal.getProperty("pulse.serverDir") ?: "../pulsematrix/app")) {
+        exclude("**/__pycache__/**", "garmin_profile.json.bak")
+    }
+    into(layout.projectDirectory.dir("src/pulse/python/app"))
+}
+tasks.named("preBuild") { dependsOn(syncPulseServer) }
+tasks.matching { it.name.endsWith("PythonSources") || it.name.endsWith("PythonRequirements") }.configureEach { dependsOn(syncPulseServer) }

@@ -80,6 +80,7 @@ public class NewDataReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         GBPrefs prefs = GBApplication.getPrefs();
+        nodomain.freeyourgadget.gadgetbridge.pulse.PulseUploadWorker.scheduleSoon(context);
         maybeScheduleAutoUpload(context, intent, prefs);
         if (ACTION_NEW_DATA.equals(intent.getAction()) &&
                 prefs.getBoolean(GBPrefs.HEALTH_CONNECT_ENABLED, false) &&

@@ -1,3 +1,22 @@
+# PulseMatrix for Android
+
+This is **PulseMatrix**, a fork of Gadgetbridge. It is not the official Gadgetbridge app and is not
+supported by the Gadgetbridge team: please report PulseMatrix problems here, not to them.
+
+PulseMatrix pairs with your watch (through Gadgetbridge) and shows PulseMatrix: readiness, sleep,
+HRV, training load and more. It keeps everything on the phone, or syncs to your own
+[PulseMatrix server](https://github.com/Tanatloc/pulsematrix). Website: https://pulse.macromatrix.eu
+
+- Download: [latest release](https://github.com/Tanatloc/pulsematrix-android/releases/latest)
+- Build: clone [pulsematrix](https://github.com/Tanatloc/pulsematrix) next to this repository, then
+  `./gradlew assemblePulseRelease` (JDK 21). Optional settings in `local.properties`:
+  `pulse.serverDir`, `pulse.buildPython` (Python 3.12), `pulse.keyProperties` (release key).
+- PulseMatrix code lives in `app/src/pulse/` and `app/src/main/java/nodomain/freeyourgadget/gadgetbridge/pulse/`.
+
+License: GNU AGPL v3, like Gadgetbridge. The original Gadgetbridge README follows.
+
+---
+
 Gadgetbridge is hosted on [codeberg.org](https://codeberg.org/Freeyourgadget/Gadgetbridge/).
 
 

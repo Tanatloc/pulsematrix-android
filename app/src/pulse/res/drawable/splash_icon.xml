@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PulseMatrix mark (app/static/icon.svg, 512 units scaled into the 66dp safe zone) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.17" android:scaleY="0.17" android:translateX="8.78" android:translateY="8.1">
+        <path android:pathData="M428,194a78,78 0 1,1 0,156a78,78 0 1,1 0,-156z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="radial" android:centerX="428" android:centerY="272" android:gradientRadius="78">
+                    <item android:offset="0" android:color="#8CFF3B4F"/>
+                    <item android:offset="1" android:color="#00FF3B4F"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M84,272h92l38,-100 62,196 50,-140 26,44h76" android:strokeWidth="24" android:strokeLineCap="round" android:strokeLineJoin="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient android:type="linear" android:startX="84" android:startY="0" android:endX="448" android:endY="0">
+                    <item android:offset="0" android:color="#8CFFFFFF"/>
+                    <item android:offset="0.7" android:color="#FFFFFFFF"/>
+                    <item android:offset="1" android:color="#FFFFFFFF"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#FFFF3B4F" android:pathData="M428,252a20,20 0 1,1 0,40a20,20 0 1,1 0,-40z"/>
+    </group>
+</vector>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string translatable="false" name="pebble_content_provider">eu.macromatrix.pulse.pebble.provider</string>
+    <string translatable="false" name="app_name">PulseMatrix</string>
+    <string translatable="false" name="title_activity_controlcenter">Watch</string>
+    <string translatable="false" name="about_activity_title">About PulseMatrix</string>
+    <string translatable="false" name="about_description">PulseMatrix keeps your watch data on your own phone or your own server. It is built on Gadgetbridge, the cloudless, copylefted libre replacement for closed source gadget apps, and is free software under the GNU Affero General Public License v3.0. Thanks to the Gadgetbridge contributors listed below.</string>
+    <string translatable="false" name="gadgetbridge_running">PulseMatrix is connected to your watch</string>
+</resources>

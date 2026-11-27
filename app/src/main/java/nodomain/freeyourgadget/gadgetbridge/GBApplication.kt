@@ -235,6 +235,7 @@ open class GBApplication : Application() {
         if (!GBEnvironment.env().isTest) {
             PeriodicDbExporter.scheduleNextExecution(this)
             PeriodicZipExporter.scheduleNextExecution(this)
+            nodomain.freeyourgadget.gadgetbridge.pulse.PulseUploadWorker.schedulePeriodic(this)
             NotificationAppRepository.loadInBackground()
         }
 
